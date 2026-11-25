@@ -25,6 +25,7 @@ public class Main extends ApplicationAdapter {
         player = new Texture("Player.png");
         bottomPlatform = new Texture("Bottomplatform.png");
 
+        players = new Players();
     }
 
     @Override
