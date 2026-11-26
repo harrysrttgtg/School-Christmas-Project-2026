@@ -6,7 +6,7 @@ import com.badlogic.gdx.Input;
 public class Players {
 
     // Variables
-    private float PlayerX = 0;
+    private float PlayerX = 10;
     private float PlayerY = 40;
 
     private float MoveSpeed = 250f;
@@ -29,6 +29,8 @@ public class Players {
         }
 
         PlayerX += Movement * MoveSpeed * delta;
+
+
 
     }
 

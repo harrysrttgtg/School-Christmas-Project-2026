@@ -1,9 +1,11 @@
 package io.github.harrysrttgtg.xmas2026project;
 
 import com.badlogic.gdx.ApplicationAdapter;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.badlogic.gdx.Graphics;
 
 ///// TODO: FIX
 
@@ -32,12 +34,10 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
+        players.UpdatePlayer(Gdx.graphics.getDeltaTime());
+
         batch.begin();
-        batch.draw(player,
-            players.GetPlayerX(),
-            players.GetPlayerY(),
-            PlayerWidth,
-            PlayerHeight);
+        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
         batch.draw(bottomPlatform,0f, 0f, 1280f, 50f);
         batch.draw(bottomPlatform, 50f, 125f, 400f, 25f);
         batch.draw(bottomPlatform, 470f, 225f, 300f, 25f);
