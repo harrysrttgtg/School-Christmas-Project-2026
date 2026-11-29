@@ -37,10 +37,11 @@ public class Main extends ApplicationAdapter {
         players.UpdatePlayer(Gdx.graphics.getDeltaTime());
 
         batch.begin();
-        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
         batch.draw(bottomPlatform,0f, 0f, 1280f, 50f);
         batch.draw(bottomPlatform, 50f, 125f, 400f, 25f);
         batch.draw(bottomPlatform, 470f, 225f, 300f, 25f);
+
+        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
         batch.end();
     }
 
