@@ -51,8 +51,8 @@ public class Main extends ApplicationAdapter {
             System.out.println(i);
        }
 
-        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
-        batch.end();
+       batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
+       batch.end();
     }
 
     @Override
