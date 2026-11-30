@@ -14,6 +14,7 @@ public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
 
     private Players players;
+    private Platforms platforms;
 
     private Texture player;
     private Texture bottomPlatform;
@@ -28,6 +29,7 @@ public class Main extends ApplicationAdapter {
         bottomPlatform = new Texture("Bottomplatform.png");
 
         players = new Players();
+        platforms = new Platforms();
     }
 
     @Override
@@ -37,9 +39,17 @@ public class Main extends ApplicationAdapter {
         players.UpdatePlayer(Gdx.graphics.getDeltaTime());
 
         batch.begin();
+
+        // Platforms
+
         batch.draw(bottomPlatform,0f, 0f, 1280f, 50f);
-        batch.draw(bottomPlatform, 50f, 125f, 400f, 25f);
-        batch.draw(bottomPlatform, 470f, 225f, 300f, 25f);
+
+       float[][] PlatformList = platforms.GetPlatformData();
+
+       for (int i = 0; i < 2; i++) { // This should loop same amount of times as the array is length.
+            batch.draw(bottomPlatform, PlatformList[i][0], PlatformList[i][1], PlatformList[i][2], PlatformList[i][3]);
+            System.out.println(i);
+       }
 
         batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
         batch.end();
