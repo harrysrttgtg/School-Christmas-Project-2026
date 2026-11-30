@@ -59,12 +59,15 @@ public class Players {
             VelocityY -= Gravity * delta;
             PlayerY += VelocityY * delta;
 
-            // Check for landing on the bottom platform
-            if (VelocityY <= 0f && PreviousY >= BottomPlatformHeight && PlayerY <= BottomPlatformHeight) {
 
-                PlayerY = BottomPlatformHeight;
-                VelocityY = 0f;
-                Grounded = true;
+            // Check for landing on the bottom platform
+            if (VelocityY < 0.0f) {
+                if (PreviousY >= BottomPlatformHeight && PlayerY <= BottomPlatformHeight) {
+
+                    PlayerY = BottomPlatformHeight;
+                    VelocityY = 0f;
+                    Grounded = true;
+                }
             }
         }
 
