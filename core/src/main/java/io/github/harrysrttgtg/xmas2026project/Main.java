@@ -48,7 +48,6 @@ public class Main extends ApplicationAdapter {
 
        for (int i = 0; i < 2; i++) { // This should loop same amount of times as the array is length.
             batch.draw(bottomPlatform, PlatformList[i][0], PlatformList[i][1], PlatformList[i][2], PlatformList[i][3]);
-            System.out.println(i);
        }
 
        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);

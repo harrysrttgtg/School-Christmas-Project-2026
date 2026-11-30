@@ -17,7 +17,7 @@ public class Players {
 
     private float MoveSpeed = 250f;
     private static final float Gravity = 900f;
-    private static final  float JumpHeight = 500f; // may adjust in the future depending on factors like platform height and stuff :)
+    private static final  float JumpHeight = 700f; // may adjust in the future depending on factors like platform height and stuff :)
 
     private float VelocityY = 0f;
     private boolean Grounded = false; // boolean is equal to if the player is touching the ground or not
