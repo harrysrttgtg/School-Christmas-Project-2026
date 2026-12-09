@@ -24,7 +24,7 @@ public class Players {
     private static final float BottomPlatformHeight = 50;
     // I will add logic later to identify if the player is grounded or not??
 
-    public void UpdatePlayer(float delta) {
+    public void UpdatePlayer(float delta, float[][] PlatformsList) {
 
         float Movement = 0f;
 
@@ -53,7 +53,6 @@ public class Players {
         }
 
         if (!Grounded) {
-
             float PreviousY = PlayerY;
 
             VelocityY -= Gravity * delta;
@@ -61,12 +60,17 @@ public class Players {
 
 
             // Check for landing on the bottom platform
-            if (VelocityY < 0.0f) {
-                if (PreviousY >= BottomPlatformHeight && PlayerY <= BottomPlatformHeight) {
 
-                    PlayerY = BottomPlatformHeight;
-                    VelocityY = 0f;
-                    Grounded = true;
+            if (VelocityY < 0.0f) {
+                for (int i = 0; i < 4; i++) {
+                    float[] CurrentPlatform = PlatformsList[i];
+                    if (PreviousY >= ((CurrentPlatform[4] / 2f) + CurrentPlatform[2])
+                        && PlayerY <= ((CurrentPlatform[4] / 2f) + CurrentPlatform[2])) {
+
+                        PlayerY = BottomPlatformHeight;
+                        VelocityY = 0f;
+                        Grounded = true;
+                    }
                 }
             }
         }

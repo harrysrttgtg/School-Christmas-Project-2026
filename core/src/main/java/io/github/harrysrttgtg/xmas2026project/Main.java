@@ -36,7 +36,8 @@ public class Main extends ApplicationAdapter {
     public void render() {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
-        players.UpdatePlayer(Gdx.graphics.getDeltaTime());
+        float[][] PlatformList = platforms.GetPlatformData();
+        players.UpdatePlayer(Gdx.graphics.getDeltaTime(), PlatformList);
 
         batch.begin();
 
@@ -44,9 +45,7 @@ public class Main extends ApplicationAdapter {
 
         batch.draw(bottomPlatform,0f, 0f, 1280f, 50f);
 
-       float[][] PlatformList = platforms.GetPlatformData();
-
-       for (int i = 0; i < 2; i++) { // This should loop same amount of times as the array is length.
+       for (int i = 0; i < 4; i++) { // This should loop same amount of times as the array is length.
             batch.draw(bottomPlatform, PlatformList[i][0], PlatformList[i][1], PlatformList[i][2], PlatformList[i][3]);
        }
 
