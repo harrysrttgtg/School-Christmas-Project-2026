@@ -48,10 +48,11 @@ public class Main extends ApplicationAdapter {
 
         float[][] PlatformList = platforms.GetPlatformData();
         players.UpdatePlayer(Gdx.graphics.getDeltaTime(), PlatformList, bullets);
-        bullets.UpdateAllBullets(Gdx.graphics.getDeltaTime());
-        enemies.HandleEachFrame(Gdx.graphics.getDeltaTime());
 
+        bullets.UpdateAllBullets(Gdx.graphics.getDeltaTime());
         float[][] BulletsList = bullets.GetBulletsList();
+
+        enemies.HandleEachFrame(Gdx.graphics.getDeltaTime(), BulletsList);
         float[][] EnemiesList = enemies.GetEnemyList();
 
         batch.begin();

@@ -102,7 +102,7 @@ public class Players {
                 VelocityY = JumpHeight;
                 Grounded = false;
             } else {
-                VelocityY = (JumpHeight / 4);
+                VelocityY = (JumpHeight / 2);
                 Grounded = false;
             }
         }

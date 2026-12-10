@@ -6,7 +6,7 @@ import java.util.ServiceLoader;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Enemies {
-    private float[][] CurrentEnemies = new float[4][7];
+    private float[][] CurrentEnemies = new float[4][8];
 
     private float NumberOfEnemies = 0f;
 
@@ -21,11 +21,15 @@ public class Enemies {
                 [4] Next Y
                 [5] SpeedX
                 [6] SpeedY
+                [7] Alive
 
      */
 
     public void CreateNewEnemy() {
         NumberOfEnemies += 1;
+        System.out.println("SPAWNING NEW ENEMY");
+        System.out.println(NumberOfEnemies);
+
         int FoundSlot = -1;
 
         for (int i = 0; i < 4; i++) {
@@ -44,6 +48,7 @@ public class Enemies {
         CurrentEnemies[FoundSlot][2] = 515f;
         CurrentEnemies[FoundSlot][3] = 700f;
         CurrentEnemies[FoundSlot][4] = 515f;
+        CurrentEnemies[FoundSlot][7] = 1f;
     }
 
     public void HandleMovement(float delta, int SlotNumber) {
@@ -101,8 +106,41 @@ public class Enemies {
         CurrentEnemies[SlotNumber][2] = NewY;
     }
 
-    public void HandleEachFrame(float delta) {
+    public void HandleEachFrame(float delta, float[][] BulletList) {
         if (NumberOfEnemies > 0f) {
+
+            // Check if hit by bullet
+            for (int i = 0; i < BulletList.length; i++) {
+                for (int x = 0; x < 4; x++) {
+
+                    float DistanceX = Math.abs(BulletList[i][1] - CurrentEnemies[x][1]);
+                    float DistanceY = Math.abs(BulletList[i][2] - CurrentEnemies[x][2]);
+
+                    if (DistanceX < 30f && DistanceY < 30f) {
+
+                        if (!(CurrentEnemies[x][7] == 1)) {
+                            break;
+                        }
+
+                        // Mark enemy as dead
+                        CurrentEnemies[x][7] = 0;
+
+                        // Clear enemy data
+                        for (int y = 0; y < 7; y++) {
+                            CurrentEnemies[x][y] = 0f;
+                        }
+
+                        NumberOfEnemies--;
+
+                        System.out.println("Enemy Killed!");
+                        System.out.println(NumberOfEnemies);
+
+                        break;
+                    }
+                }
+            }
+
+            // Update Positions
 
             for (int i = 0; i < 4; i++) {
                 if (CurrentEnemies[i][0] == 1f) {
@@ -115,7 +153,7 @@ public class Enemies {
 
             // Clears All Data
             for (int i = 0; i < 4; i++) {
-                for (int x = 0; x < 7; x++) {
+                for (int x = 0; x < 8; x++) {
                     CurrentEnemies[i][x] = 0f;
                 }
             }
