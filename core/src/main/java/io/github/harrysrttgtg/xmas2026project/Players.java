@@ -17,50 +17,13 @@ public class Players {
 
     private float MoveSpeed = 250f;
     private static final float Gravity = 900f;
-    private static final  float JumpHeight = 700f; // may adjust in the future depending on factors like platform height and stuff :)
+    private static final  float JumpHeight = 600f; // may adjust in the future depending on factors like platform height and stuff :)
 
     private float VelocityY = 0f;
     private boolean Grounded = false; // boolean is equal to if the player is touching the ground or not
     private static final float BottomPlatformHeight = 50;
 
-    // I followed a tutorial for these first two methods!!!
-    private float FindLandingHeight(
-        float PreviousY,
-        float CurrentY,
-        float[][] PlatformsList) {
-        float LandingY = Float.NEGATIVE_INFINITY;
-
-        if (PreviousY >= BottomPlatformHeight
-            && CurrentY <= BottomPlatformHeight) {
-
-            LandingY = BottomPlatformHeight;
-        }
-
-        if (PlatformsList != null) {
-            for (float[] Platform : PlatformsList) {
-
-                if (Platform == null || Platform.length < 4) {
-                    continue;
-                }
-
-                float PlatformTop = Platform[1] + Platform[3];
-                if (PreviousY >= PlatformTop && CurrentY <= PlatformTop) {
-                    // Does the player's hitbox overlap the platform?
-                    if (overlapsHorizontally(Platform[0], Platform[2])) {
-                        // Keep the highest platform crossed.
-                        LandingY = Math.max(LandingY, PlatformTop);
-                    }
-                }
-            }
-        }
-
-        if (LandingY == Float.NEGATIVE_INFINITY) {
-            return Float.NaN;
-        }
-
-        return LandingY;
-    }
-
+    // Followed tutorial for this method here:
     private boolean HasSupport(float[][] PlatformsList) {
 
         // Check the bottom platform first.
@@ -161,6 +124,11 @@ public class Players {
                     VelocityY = 0f;
                     Grounded = true;
                 }
+            }
+        } else {
+            // Logic for player walking off the side of a platform.
+            if (!HasSupport(PlatformsList)) {
+                Grounded = false;
             }
         }
 
