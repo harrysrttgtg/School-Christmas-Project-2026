@@ -72,14 +72,6 @@ public class Players {
             Movement += 1f;
         }
 
-        if (Gdx.input.isKeyPressed(Input.Keys.A)) {
-            System.out.println("A pressed");
-        }
-
-        if (Gdx.input.isKeyPressed(Input.Keys.D)) {
-            System.out.println("D pressed");
-        }
-
         PlayerX += Movement * MoveSpeed * delta;
 
         // JUMPING/HORIZONTAL MOVEMENT
