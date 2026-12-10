@@ -97,9 +97,14 @@ public class Players {
 
         // JUMPING/HORIZONTAL MOVEMENT
 
-        if (Grounded && (Gdx.input.isKeyPressed(Input.Keys.SPACE) || Gdx.input.isKeyPressed(Input.Keys.W) || Gdx.input.isKeyPressed(Input.Keys.UP))) {
-            VelocityY = JumpHeight;
-            Grounded = false;
+        if (Gdx.input.isKeyJustPressed(Input.Keys.SPACE) || Gdx.input.isKeyJustPressed(Input.Keys.W) || Gdx.input.isKeyJustPressed(Input.Keys.UP)) {
+            if (Grounded) {
+                VelocityY = JumpHeight;
+                Grounded = false;
+            } else {
+                VelocityY = (JumpHeight / 4);
+                Grounded = false;
+            }
         }
 
         if (!Grounded) {

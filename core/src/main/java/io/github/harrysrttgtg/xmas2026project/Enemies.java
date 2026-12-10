@@ -1,0 +1,130 @@
+package io.github.harrysrttgtg.xmas2026project;
+
+import java.security.PublicKey;
+import java.util.Currency;
+import java.util.ServiceLoader;
+import java.util.concurrent.ThreadLocalRandom;
+
+public class Enemies {
+    private float[][] CurrentEnemies = new float[4][7];
+
+    private float NumberOfEnemies = 0f;
+
+    /*
+
+        CurrentEnemies
+            [0]
+                [0] Used
+                [1] Current X
+                [2] Current Y
+                [3] Next X
+                [4] Next Y
+                [5] SpeedX
+                [6] SpeedY
+
+     */
+
+    public void CreateNewEnemy() {
+        NumberOfEnemies += 1;
+        int FoundSlot = -1;
+
+        for (int i = 0; i < 4; i++) {
+            if (CurrentEnemies[i][0] == 0f) {
+                FoundSlot = i;
+                break;
+            }
+        }
+        // No available slots
+        if (FoundSlot == -1) {
+            return;
+        }
+
+        CurrentEnemies[FoundSlot][0] = 1f;
+        CurrentEnemies[FoundSlot][1] = 700f;
+        CurrentEnemies[FoundSlot][2] = 515f;
+        CurrentEnemies[FoundSlot][3] = 700f;
+        CurrentEnemies[FoundSlot][4] = 515f;
+    }
+
+    public void HandleMovement(float delta, int SlotNumber) {
+
+        float CurrentX = CurrentEnemies[SlotNumber][1];
+        float CurrentY = CurrentEnemies[SlotNumber][2];
+
+        float TargetX = CurrentEnemies[SlotNumber][3];
+        float TargetY = CurrentEnemies[SlotNumber][4];
+
+        float DeltaX = Math.abs(TargetX - CurrentX);
+        float DeltaY = Math.abs(TargetY - CurrentY);
+
+        if (DeltaX < 0.01f && DeltaY < 0.01f) {
+
+            // Create new waypoints
+            CurrentEnemies[SlotNumber][1] = TargetX;
+            CurrentEnemies[SlotNumber][2] = TargetY;
+
+            float NewTargetX = ThreadLocalRandom.current().nextFloat(50f, 1200f);
+            float NewTargetY = ThreadLocalRandom.current().nextFloat(10f, 690f);
+
+            CurrentEnemies[SlotNumber][3] = NewTargetX;
+            CurrentEnemies[SlotNumber][4] = NewTargetY;
+
+            float MovementX = NewTargetX - TargetX;
+            float MovementY = NewTargetY - TargetY;
+
+            float Duration = 4.0f + ThreadLocalRandom.current().nextFloat();
+
+            CurrentEnemies[SlotNumber][5] = MovementX / Duration;
+            CurrentEnemies[SlotNumber][6] = MovementY / Duration;
+
+            return;
+        }
+
+        // Continue moving towards the destination
+        float NewX = CurrentX + CurrentEnemies[SlotNumber][5] * delta;
+        float NewY = CurrentY + CurrentEnemies[SlotNumber][6] * delta;
+
+        // Prevent overshooting the destination
+        if (TargetX >= CurrentX) {
+            NewX = Math.min(NewX, TargetX);
+        } else {
+            NewX = Math.max(NewX, TargetX);
+        }
+
+        if (TargetY >= CurrentY) {
+            NewY = Math.min(NewY, TargetY);
+        } else {
+            NewY = Math.max(NewY, TargetY);
+        }
+
+        CurrentEnemies[SlotNumber][1] = NewX;
+        CurrentEnemies[SlotNumber][2] = NewY;
+    }
+
+    public void HandleEachFrame(float delta) {
+        if (NumberOfEnemies > 0f) {
+
+            for (int i = 0; i < 4; i++) {
+                if (CurrentEnemies[i][0] == 1f) {
+                    HandleMovement(delta, i);
+                }
+            }
+
+        } else {
+            // No Enemies Left, Spawn More:
+
+            // Clears All Data
+            for (int i = 0; i < 4; i++) {
+                for (int x = 0; x < 7; x++) {
+                    CurrentEnemies[i][x] = 0f;
+                }
+            }
+            // Spawn
+            for (int i = 0; i < 4; i++) {
+                CreateNewEnemy();
+            }
+        }
+    }
+
+    public float[][] GetEnemyList() {return CurrentEnemies; }
+}

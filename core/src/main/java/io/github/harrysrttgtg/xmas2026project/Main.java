@@ -18,10 +18,12 @@ public class Main extends ApplicationAdapter {
     private Players players;
     private Platforms platforms;
     private Bullets bullets;
+    private Enemies enemies;
 
     private Texture player;
     private Texture bottomPlatform;
     private Texture bulletsTexture;
+    private Texture enemyTexture;
 
     private final static float PlayerWidth = 50f;
     private final static float PlayerHeight = 50f;
@@ -32,10 +34,12 @@ public class Main extends ApplicationAdapter {
         player = new Texture("Player.png");
         bottomPlatform = new Texture("Bottomplatform.png");
         bulletsTexture = new Texture("Bullet.png");
+        enemyTexture = new Texture("enemy.png");
 
         players = new Players();
         platforms = new Platforms();
         bullets = new Bullets();
+        enemies = new Enemies();
     }
 
     @Override
@@ -45,14 +49,18 @@ public class Main extends ApplicationAdapter {
         float[][] PlatformList = platforms.GetPlatformData();
         players.UpdatePlayer(Gdx.graphics.getDeltaTime(), PlatformList, bullets);
         bullets.UpdateAllBullets(Gdx.graphics.getDeltaTime());
+        enemies.HandleEachFrame(Gdx.graphics.getDeltaTime());
 
         float[][] BulletsList = bullets.GetBulletsList();
+        float[][] EnemiesList = enemies.GetEnemyList();
 
         batch.begin();
 
         // Platforms
 
         batch.draw(bottomPlatform,0f, 0f, 1280f, 50f);
+
+        // Bullets
 
        for (int i = 0; i < 4; i++) { // This should loop same amount of times as the array is length.
             batch.draw(bottomPlatform, PlatformList[i][0], PlatformList[i][1], PlatformList[i][2], PlatformList[i][3]);
@@ -61,7 +69,7 @@ public class Main extends ApplicationAdapter {
         for (int i = 0; i < BulletsList.length; i++) {
 
             // Skip unused slots
-            if (BulletsList[i][0] == 1) {
+            if (BulletsList[i][0] == 1f) {
                 continue;
             }
 
@@ -69,6 +77,16 @@ public class Main extends ApplicationAdapter {
                 BulletsList[i][1], BulletsList[i][2],
                 15f, 15f
             );
+        }
+
+        // Enemies
+        for (int i = 0; i < 4; i++) {
+            if (EnemiesList[i][0] == 1f) {
+                batch.draw(enemyTexture,
+                    EnemiesList[i][1], EnemiesList[i][2],
+                    50f, 50f
+                    );
+            }
         }
 
        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
@@ -81,5 +99,6 @@ public class Main extends ApplicationAdapter {
         player.dispose();
         bottomPlatform.dispose();
         bulletsTexture.dispose();
+
     }
 }

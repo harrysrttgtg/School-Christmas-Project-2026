@@ -41,7 +41,7 @@ public class Bullets {
         BulletsList[FoundSlot][0] = 0;
         BulletsList[FoundSlot][1] = PlayerX;
         BulletsList[FoundSlot][2] = PlayerY;
-        BulletsList[FoundSlot][3] = ShootingRight ? 800f : -800f;
+        BulletsList[FoundSlot][3] = ShootingRight ? 600f : -600f;
     }
 
     public void UpdateAllBullets(float delta) {
