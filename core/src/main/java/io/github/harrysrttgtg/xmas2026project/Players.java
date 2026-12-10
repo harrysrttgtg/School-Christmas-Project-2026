@@ -12,6 +12,7 @@ import java.lang.reflect.Array;
 public class Players {
 
     // Variables
+
     private float PlayerX = 10;
     private float PlayerY = 60;
 
@@ -22,6 +23,10 @@ public class Players {
     private float VelocityY = 0f;
     private boolean Grounded = false; // boolean is equal to if the player is touching the ground or not
     private static final float BottomPlatformHeight = 50;
+
+    private boolean ShootingRight = true;
+
+    private float BulletCooldown = 0.1f;
 
     // Followed tutorial for this method here:
     private boolean HasSupport(float[][] PlatformsList) {
@@ -61,7 +66,7 @@ public class Players {
         return PlayerRight > PlatformLeft && PlayerLeft < PlatformRight;
     }
 
-    public void UpdatePlayer(float delta, float[][] PlatformsList) {
+    public void UpdatePlayer(float delta, float[][] PlatformsList, Bullets bullets) {
 
         float Movement = 0f;
 
@@ -70,6 +75,22 @@ public class Players {
         }
         if (Gdx.input.isKeyPressed(Input.Keys.D) || Gdx.input.isKeyPressed(Input.Keys.RIGHT)) {
             Movement += 1f;
+        }
+
+        // Shooting Logic //
+        if (Gdx.input.isKeyJustPressed(Input.Keys.G)) {
+            if (ShootingRight) {
+                ShootingRight = false;
+            } else {
+                ShootingRight = true;
+            }
+        }
+
+        if (Gdx.input.isKeyPressed(Input.Keys.F) && BulletCooldown <= 0f) {
+            bullets.CreateNewBullet(PlayerX, PlayerY, ShootingRight);
+            BulletCooldown = 0.05f;
+        } else {
+            BulletCooldown -= delta;
         }
 
         PlayerX += Movement * MoveSpeed * delta;
@@ -123,7 +144,6 @@ public class Players {
                 Grounded = false;
             }
         }
-
     }
 
     public float GetPlayerX() {

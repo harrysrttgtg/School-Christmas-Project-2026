@@ -4,8 +4,10 @@ import com.badlogic.gdx.ApplicationAdapter;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.utils.Array;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.Graphics;
+import java.util.Arrays;
 
 ///// TODO: FIX
 
@@ -15,9 +17,11 @@ public class Main extends ApplicationAdapter {
 
     private Players players;
     private Platforms platforms;
+    private Bullets bullets;
 
     private Texture player;
     private Texture bottomPlatform;
+    private Texture bulletsTexture;
 
     private final static float PlayerWidth = 50f;
     private final static float PlayerHeight = 50f;
@@ -27,9 +31,11 @@ public class Main extends ApplicationAdapter {
         batch = new SpriteBatch();
         player = new Texture("Player.png");
         bottomPlatform = new Texture("Bottomplatform.png");
+        bulletsTexture = new Texture("Bullet.png");
 
         players = new Players();
         platforms = new Platforms();
+        bullets = new Bullets();
     }
 
     @Override
@@ -37,7 +43,10 @@ public class Main extends ApplicationAdapter {
         ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
 
         float[][] PlatformList = platforms.GetPlatformData();
-        players.UpdatePlayer(Gdx.graphics.getDeltaTime(), PlatformList);
+        players.UpdatePlayer(Gdx.graphics.getDeltaTime(), PlatformList, bullets);
+        bullets.UpdateAllBullets(Gdx.graphics.getDeltaTime());
+
+        float[][] BulletsList = bullets.GetBulletsList();
 
         batch.begin();
 
@@ -49,6 +58,19 @@ public class Main extends ApplicationAdapter {
             batch.draw(bottomPlatform, PlatformList[i][0], PlatformList[i][1], PlatformList[i][2], PlatformList[i][3]);
        }
 
+        for (int i = 0; i < BulletsList.length; i++) {
+
+            // Skip unused slots
+            if (BulletsList[i][0] == 1) {
+                continue;
+            }
+
+            batch.draw(bulletsTexture,
+                BulletsList[i][1], BulletsList[i][2],
+                15f, 15f
+            );
+        }
+
        batch.draw(player,  players.GetPlayerX(), players.GetPlayerY(), 50f, 50f);
        batch.end();
     }
@@ -58,5 +80,6 @@ public class Main extends ApplicationAdapter {
         batch.dispose();
         player.dispose();
         bottomPlatform.dispose();
+        bulletsTexture.dispose();
     }
 }
