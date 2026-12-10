@@ -138,8 +138,8 @@ public class Players {
                 for (int i = 0; i < 4; i++) {
                     float[] CurrentPlatform = PlatformsList[i];
                     float PlatformTop = CurrentPlatform[1] + (CurrentPlatform[3]);
-                    float PlatformLeft = CurrentPlatform[0] - (CurrentPlatform[2] / 2f);
-                    float PlatformRight = CurrentPlatform[0] + (CurrentPlatform[2] / 2f);
+                    float PlatformLeft = CurrentPlatform[0];
+                    float PlatformRight = CurrentPlatform[0] + (CurrentPlatform[2]);
 
                     // Check whether the player crossed the platform's top.
                     if (PreviousY >= PlatformTop && PlayerY <= PlatformTop) {
@@ -149,7 +149,7 @@ public class Players {
                             PlayerY = PlatformTop;
                             VelocityY = 0f;
                             Grounded = true;
-                           // break;
+                            break;
                         }
                     }
                 }
