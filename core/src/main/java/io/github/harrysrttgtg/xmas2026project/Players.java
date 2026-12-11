@@ -13,6 +13,8 @@ public class Players {
 
     // Variables
 
+    private boolean Alive = true;
+
     private float PlayerX = 10;
     private float PlayerY = 60;
 
@@ -156,5 +158,18 @@ public class Players {
     }
     public float GetPlayerY() {
         return PlayerY;
+    }
+
+    public boolean IsAlive(float[][] EnemyList) {
+        for (int i = 0; i < 4; i++) {
+            float DistanceX = Math.abs(EnemyList[i][1] - PlayerX);
+            float DistanceY = Math.abs(EnemyList[i][2] - PlayerY);
+
+            if (DistanceX < 30f && DistanceY < 30f) {
+                Alive = false;
+            }
+        }
+
+        return Alive;
     }
 }

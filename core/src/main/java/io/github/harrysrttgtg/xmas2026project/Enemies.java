@@ -1,14 +1,12 @@
 package io.github.harrysrttgtg.xmas2026project;
 
-import java.security.PublicKey;
-import java.util.Currency;
-import java.util.ServiceLoader;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Enemies {
     private float[][] CurrentEnemies = new float[4][8];
 
     private float NumberOfEnemies = 0f;
+    private int Kills = 0;
 
     /*
 
@@ -109,7 +107,7 @@ public class Enemies {
     public void HandleEachFrame(float delta, float[][] BulletList) {
         if (NumberOfEnemies > 0f) {
 
-            // Check if hit by bullet
+            // Check if hit by bullet (Player killing enemy)
             for (int i = 0; i < BulletList.length; i++) {
                 for (int x = 0; x < 4; x++) {
 
@@ -131,6 +129,7 @@ public class Enemies {
                         }
 
                         NumberOfEnemies--;
+                        Kills++;
 
                         System.out.println("Enemy Killed!");
                         System.out.println(NumberOfEnemies);
@@ -165,4 +164,8 @@ public class Enemies {
     }
 
     public float[][] GetEnemyList() {return CurrentEnemies; }
+
+    public int GetKills() {
+        return Kills;
+    }
 }
